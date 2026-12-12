@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: thefreddyd/freddavis-ai
+  branch: main
+
+site_url: https://freddavis.ai
+display_url: https://freddavis.ai
+
+media_folder: assets/fredlines
+public_folder: /assets/fredlines
+
+collections:
+  - name: fredlines
+    label: Fredlines
+    label_singular: Fredline
+    folder: content/fredlines
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Publish Date
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - label: Excerpt
+        name: excerpt
+        widget: text
+        hint: "One or two sentences. Shows on the card and in link previews."
+      - label: Draft (hide from site)
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: Body
+        name: body
+        widget: markdown
